@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Buttonscarves Storefront Clone
 
-## Getting Started
+Fashion e-commerce storefront built with `Next.js 16`, `React 19`, `TypeScript`, `Prisma`, and live product data sourced from `buttonscarves.com`.
 
-First, run the development server:
+## Project Commands
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run lint
+npm run test
+npm run e2e
+npm run pw:install
+npm run mcp:playwright
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `npm run dev`: local development server
+- `npm run build`: production build using webpack
+- `npm run lint`: ESLint checks
+- `npm run test`: unit tests for catalog and checkout logic
+- `npm run e2e`: Playwright smoke tests
+- `npm run pw:install`: install Playwright Chromium into `.playwright`
+- `npm run mcp:playwright`: start the Playwright MCP server for browser automation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Codex Tooling
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Codex workflow untuk repo ini didokumentasikan di [docs/codex-tooling.md](/E:/purno/docs/codex-tooling.md).
 
-## Learn More
+Ringkasannya:
 
-To learn more about Next.js, take a look at the following resources:
+- MCP utama: `playwright`
+- MCP opsional: `figma`
+- Skill utama untuk implementasi UI: `frontend-skill`
+- Skill utama untuk browser QA: `playwright`, `playwright-interactive`, `screenshot`
+- Skill review keamanan ringan: `security-best-practices`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Setelah install skill global baru, restart Codex supaya skill terdeteksi.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Live catalog, image, dan merchandising modules mengambil data dari `buttonscarves.com`.
+- Checkout dan order persistence tetap lokal lewat `Prisma` + `SQLite`.
+- Repo ini memakai `Next.js 16`; ikuti panduan lokal di `node_modules/next/dist/docs/` saat mengubah codepath framework-sensitive.

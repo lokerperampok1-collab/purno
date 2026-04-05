@@ -1,65 +1,150 @@
 import Image from "next/image";
+import Link from "next/link";
+import { CollectionCard } from "@/components/collection-card";
+import { ProductCard } from "@/components/product-card";
+import { getAllCollections, getHomepageData } from "@/lib/catalog";
 
-export default function Home() {
+export default async function Home() {
+  const [homepage, collections] = await Promise.all([getHomepageData(), getAllCollections()]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="pb-16">
+      {homepage.hero ? (
+        <section className="page-shell pt-6">
+          <a href={homepage.hero.href} className="group block overflow-hidden bg-[#f4f4f4]">
+            <div className="relative aspect-[16/8.5] sm:aspect-[16/6.8]">
+              <Image
+                src={homepage.hero.desktopImage}
+                alt="Buttonscarves campaign"
+                fill
+                priority
+                sizes="100vw"
+                className="hidden object-cover md:block"
+              />
+              <Image
+                src={homepage.hero.mobileImage}
+                alt="Buttonscarves campaign"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover md:hidden"
+              />
+            </div>
+          </a>
+        </section>
+      ) : null}
+
+      {homepage.categories.length > 0 ? (
+        <section className="page-shell mt-8">
+          <div className="mb-5 flex items-end justify-between gap-4 border-b border-black/8 pb-4">
+            <div>
+              <p className="eyebrow">Category focus</p>
+              <h2 className="section-title">Shop by categories</h2>
+            </div>
+            <Link href="/collections" className="text-link">
+              View collections
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+            {homepage.categories.map((tile) => (
+              <Link key={tile.href} href={tile.href} className="group block">
+                <div className="relative aspect-square overflow-hidden bg-[#f4f4f4]">
+                  <Image
+                    src={tile.image}
+                    alt={tile.title}
+                    fill
+                    sizes="(min-width: 1280px) 16vw, (min-width: 768px) 33vw, 50vw"
+                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="border-x border-b border-black/8 px-4 py-4 text-center">
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-muted">Shop now</p>
+                  <p className="mt-2 text-[13px] font-medium text-ink">{tile.title}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {homepage.featuredSections.map((section, index) => (
+        <section key={`${section.title}-${index}`} className="page-shell mt-14">
+          {section.desktopImage ? (
+            <a href={section.href} className="group block overflow-hidden bg-[#f4f4f4]">
+              <div className="relative aspect-[16/5.2]">
+                <Image
+                  src={section.desktopImage}
+                  alt={section.title}
+                  fill
+                  sizes="100vw"
+                  className="hidden object-cover md:block"
+                />
+                <Image
+                  src={section.mobileImage ?? section.desktopImage}
+                  alt={section.title}
+                  fill
+                  sizes="100vw"
+                  className="object-cover md:hidden"
+                />
+              </div>
+            </a>
+          ) : null}
+          <div className="mb-6 mt-6 flex items-end justify-between gap-4 border-b border-black/8 pb-4">
+            <div className="flex items-center gap-4">
+              {section.accentImage ? (
+                <div className="relative hidden h-10 w-28 overflow-hidden sm:block">
+                  <Image src={section.accentImage} alt={section.title} fill sizes="112px" className="object-contain object-left" />
+                </div>
+              ) : null}
+              <div>
+                <p className="eyebrow">Featured edit</p>
+                <h2 className="section-title">{section.title}</h2>
+              </div>
+            </div>
+            <a href={section.href} className="text-link">
+              Explore more
+            </a>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {section.products.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section className="page-shell mt-14">
+        <div className="mb-6 flex items-end justify-between gap-4 border-b border-black/8 pb-4">
+          <div>
+            <p className="eyebrow">Curated collections</p>
+            <h2 className="section-title">Collections to discover</h2>
+          </div>
+          <Link href="/collections" className="text-link">
+            View all collections
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {collections.slice(0, 4).map((collection) => (
+            <CollectionCard
+              key={collection.slug}
+              collection={collection}
+              productCount={collection.productsCount ?? collection.productSlugs.length}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {homepage.serviceBadges.length > 0 ? (
+        <section className="page-shell mt-14">
+          <div className="grid gap-4 border-y border-black/8 py-6 md:grid-cols-3">
+            {homepage.serviceBadges.slice(0, 3).map((badge) => (
+              <div key={badge} className="text-center">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink">{badge}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

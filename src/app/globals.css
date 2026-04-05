@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Purno Sans";
+  src: url("/fonts/poppins-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Purno Sans";
+  src: url("/fonts/poppins-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Purno Sans";
+  src: url("/fonts/poppins-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111111;
+  --sand: #ece8e1;
+  --clay: #151515;
+  --olive: #666666;
+  --ink: #111111;
+  --muted: #6f6f6f;
+  --card: rgba(255, 255, 255, 0.96);
+  --ring: rgba(17, 17, 17, 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--background);
+  --color-sand: var(--sand);
+  --color-clay: var(--clay);
+  --color-olive: var(--olive);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-ring: var(--ring);
+  --font-sans: "Purno Sans";
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(17, 17, 17, 0.12);
+}
+
+.page-shell {
+  @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8;
+}
+
+.glass-panel {
+  @apply border border-black/8 bg-card shadow-none;
+}
+
+.eyebrow {
+  @apply text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-muted;
+}
+
+.display-title {
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.field {
+  @apply w-full border border-sand bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-ink focus:ring-4 focus:ring-ring;
+}
+
+.surface-grid {
+  background-image: none;
+}
+
+.soft-shadow {
+  box-shadow: 0 24px 40px rgba(17, 17, 17, 0.08);
+}
+
+.section-title {
+  @apply text-2xl font-semibold tracking-[-0.04em] text-ink sm:text-3xl;
+}
+
+.pill-button {
+  @apply inline-flex items-center justify-center rounded-full border border-ink px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ink transition hover:bg-ink hover:text-white;
+}
+
+.text-link {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-ink transition hover:opacity-60;
 }

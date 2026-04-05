@@ -3,25 +3,44 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "catalog:import": "tsx scripts/import-catalog.ts",
+    "db:generate": "prisma generate",
+    "db:init": "tsx scripts/init-db.ts",
+    "db:migrate": "prisma migrate dev",
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --import tsx --test src/**/*.test.ts",
+    "pw:install": "cross-env PLAYWRIGHT_BROWSERS_PATH=.playwright playwright install chromium",
+    "e2e": "cross-env PLAYWRIGHT_BROWSERS_PATH=.playwright playwright test",
+    "mcp:playwright": "cross-env PLAYWRIGHT_BROWSERS_PATH=.playwright playwright-mcp --headless --isolated --output-dir .playwright-mcp"
   },
   "dependencies": {
+    "@prisma/client": "^6.9.0",
+    "cheerio": "^1.2.0",
+    "clsx": "^2.1.1",
+    "fast-xml-parser": "^5.5.9",
+    "lucide-react": "^1.7.0",
     "next": "16.2.2",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
+    "@playwright/mcp": "^0.0.70",
+    "@playwright/test": "^1.59.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.2",
+    "prisma": "^6.9.0",
     "tailwindcss": "^4",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }
